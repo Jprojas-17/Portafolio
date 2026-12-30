@@ -49,9 +49,22 @@ footer span {
     color: var(--blue);
     font-style: normal;
 }
-.brand b {
-    font-size: 36px;
-    line-height: 1;
+.brand-star {
+    flex: 0 0 40px;
+    aspect-ratio: 8 / 9;
+    background-color: var(--ink);
+    clip-path: polygon(
+        59% 0%,
+        67% 25%,
+        100% 12%,
+        73% 46%,
+        83% 80%,
+        59% 60%,
+        0% 100%,
+        37% 48%,
+        6% 44%,
+        44% 33%
+    );
 }
 nav,
 .links {
