@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1">
+        <title>Portafolio web</title>
+        <link rel="stylesheet" href="styles.css">
+        <script defer src="index.js"></script>
+    </head>
+    <body>
+        <header>
+            <a class="brand" href="#inicio">
+                <b aria-hidden="true">✳</b>
+                <span data-name></span>
+            </a>
+            <nav>
+                <a href="#proyectos">Proyectos</a>
+                <a href="#perfil">Sobre mí</a>
+                <a href="#contacto">Contacto ↗</a>
+            </nav>
+        </header>
+        <main id="inicio">
+            <section class="hero">
+                <div>
+                    <small><i></i> Disponible para trabajar</small>
+                    <h1>Desarrollador<br><em>Front-end.</em></h1>
+                    <p id="intro"></p>
+                    <div class="links">
+                        <a class="button" href="#proyectos">Ver proyectos &nbsp; ↓</a>
+                        <a id="cv" href="#contacto">Contactar ↗</a>
+                    </div>
+                </div>
+                <canvas width="920" height="800" aria-hidden="true"></canvas>
+            </section>
+            <section id="proyectos">
+                <h2>Proyectos destacados<sup></sup></h2>
+                <p id="notice">Vista de ejemplo · Los siguientes proyectos son ficticios.</p>
+                <div id="grid"></div>
+            </section>
+            <section id="perfil">
+                <h2>Sobre mí</h2>
+                <div>
+                    <p id="bio"></p>
+                    <div id="skills"></div>
+                </div>
+            </section>
+            <footer id="contacto">
+                <small>Contacto</small>
+                <h2>Hablemos<span>.</span></h2>
+                <div class="links" id="contact"></div>
+            </footer>
+        </main>
+    </body>
+</html>
