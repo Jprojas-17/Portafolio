@@ -6,6 +6,7 @@
     --ink: #fffaf2;
     --line: rgb(255 250 242 / 28%);
     --accent: var(--coral);
+    --container-width: min(80vw, 1160px);
 }
 * {
     box-sizing: border-box;
@@ -16,7 +17,7 @@ html {
 }
 body {
     margin: auto;
-    width: min(88%, 1160px);
+    width: var(--container-width);
     background: var(--night);
     color: var(--ink);
     font:
@@ -39,12 +40,18 @@ header,
 }
 header {
     padding: 26px 0;
+    left: 0;
     border-bottom: 1px solid var(--line);
+    position: fixed;
+    width: 100vw;
+    background-color: #1E104E;
+    z-index: 1000;
 }
 .brand {
     gap: 10px;
     font-size: 19px;
     letter-spacing: -0.7px;
+    margin-left: 10px;
 }
 b,
 em,
@@ -53,28 +60,49 @@ footer span {
     color: var(--accent);
     font-style: normal;
 }
+
 .brand-star {
     flex: 0 0 40px;
     aspect-ratio: 8 / 9;
-    background-color: var(--gold);
-    clip-path: polygon(
-        59% 0%,
-        67% 25%,
-        100% 12%,
-        73% 46%,
-        83% 80%,
-        59% 60%,
-        0% 100%,
-        37% 48%,
-        6% 44%,
-        44% 33%
-    );
+    transition: filter 0.3s ease;
 }
+.brand-star::before {
+    content: "";
+    display: block;
+    width: 100%;
+    height: 100%;
+    background-color: var(--gold);
+    transition: background-color 0.3s ease;
+
+    clip-path: polygon(59% 0%,
+            67% 25%,
+            100% 12%,
+            73% 46%,
+            83% 80%,
+            59% 60%,
+            0% 100%,
+            37% 48%,
+            6% 44%,
+            44% 33%);
+}
+
+.brand-star:hover {
+    
+    filter: drop-shadow(0 0 10px var(--gold));
+
+}
+
+.brand-star:hover::before {
+    background-color: var(--coral);
+}
+
+
 nav,
 .links {
     gap: 30px;
     font-size: 15px;
     flex-wrap: wrap;
+    margin-right: 10px;
 }
 a,
 summary {
@@ -110,8 +138,9 @@ i {
     width: 9px;
     height: 9px;
     border-radius: 50%;
-    background: var(--gold);
+    background: greenyellow;
     margin-right: 6px;
+    filter: drop-shadow(0 0 0.75rem #9CFF24);
 }
 h1,
 h2,
@@ -304,9 +333,10 @@ footer {
     }
     nav {
         width: 100%;
-        justify-content: space-between;
-        gap: 8px;
+        justify-content: space-around;
+        gap: 5px;
         font-size: 14px;
+        
     }
     .hero > div,
     #perfil div {
