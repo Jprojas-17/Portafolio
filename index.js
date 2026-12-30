@@ -93,7 +93,7 @@ proyectos.forEach((p, i) => {
 })
 // Escultura de anillos proyectados en perspectiva.
 const ctx = $("canvas").getContext("2d")
-ctx.strokeStyle = "#304ffe"
+ctx.strokeStyle = getComputedStyle(document.documentElement).getPropertyValue("--coral").trim()
 ctx.lineWidth = 2.3
 for (let j = 0; j < 88; j++) {
     const t = (j * Math.PI) / 44
