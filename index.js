@@ -107,3 +107,33 @@ for (let j = 0; j < 88; j++) {
     }
     ctx.stroke()
 }
+
+// Navegación móvil
+const menuButton = document.querySelector(".menu-toggle")
+const navigation = document.querySelector("#navegacion")
+
+function closeMenu() {
+    menuButton.setAttribute("aria-expanded", "false")
+}
+
+menuButton.addEventListener("click", () => {
+    const expanded = menuButton.getAttribute("aria-expanded") === "true"
+    menuButton.setAttribute("aria-expanded", String(!expanded))
+})
+
+document.addEventListener("click", (event) => {
+    if (!menuButton.contains(event.target)) closeMenu()
+})
+
+document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && menuButton.getAttribute("aria-expanded") === "true") {
+        closeMenu()
+        menuButton.focus()
+    }
+})
+
+document.addEventListener("focusin", (event) => {
+    if (!navigation.contains(event.target) && !menuButton.contains(event.target)) closeMenu()
+})
+
+window.matchMedia("(max-width: 760px)").addEventListener("change", closeMenu)
