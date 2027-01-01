@@ -3,14 +3,14 @@ const perfil = {
     nombre: "John Peralta Rojas",
     intro: "Actualmente soy estudiante de Ingeniería en Software, en la UNEMI. Destaco como una persona muy autodidacta y flexible para aprender. ",
     bio: "Me interesa cómo se comporta una interfaz en el día a día, desde la primera carga hasta lo que ocurre cuando algo falla. Busco trabajar junto a diseño y desarrollo para resolver esos detalles.",
-    habilidades: ["HTML", "CSS", "JavaScript"],
+    habilidades: ["HTML", "CSS", "JavaScript", "Python", "Django", "Bootstrap"],
     correo: "",
     github: "",
     linkedin: "",
     cv: "" // Ejemplo de ruta local para tu CV: "cv.pdf"
 }
-// Sustituye los ejemplos y cambia este valor a false.
-const ejemplos = false
+
+// Arreglo donde puedo agregar los proyectos que desee (en un futuro agregar más)
 const proyectos = [
     {
         nombre: "Sistema Médico",
@@ -31,7 +31,8 @@ const proyectos = [
         imagen: "",
         demo: "",
         codigo: ""
-    }
+    },
+    
 ]
 const $ = (s) => document.querySelector(s)
 function add(parent, tag, value, cls = "") {
@@ -58,7 +59,7 @@ link($("#contact"), "GitHub", perfil.github)
 link($("#contact"), "LinkedIn", perfil.linkedin)
 if (!$("#contact").children.length)
     $("#contact").textContent = "Añade tu correo o tus perfiles en index.js antes de publicar."
-$("#notice").hidden = !ejemplos
+
 $("sup").textContent = String(proyectos.length).padStart(2, "0")
 proyectos.forEach((p, i) => {
     const card = add($("#grid"), "article", "")
@@ -70,7 +71,7 @@ proyectos.forEach((p, i) => {
     } else {
         cover.setAttribute("aria-hidden", "true")
         add(cover, "strong", p.nombre)
-        if (!i && ejemplos) {
+        if (!i) {
             const bars = add(cover, "div", "", "bars")
             ;[35, 52, 39, 69, 54, 78, 65, 91, 76, 100].forEach(
                 (h) => (add(bars, "b", "").style.height = h + "%")
