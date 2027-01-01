@@ -2,7 +2,7 @@
 const perfil = {
     nombre: "John Peralta Rojas",
     intro: "Actualmente soy estudiante de Ingeniería en Software, en la UNEMI. Destaco como una persona muy autodidacta y flexible para aprender. ",
-    bio: "Me interesa cómo se comporta una interfaz en el día a día, desde la primera carga hasta lo que ocurre cuando algo falla. Busco trabajar junto a diseño y desarrollo para resolver esos detalles.",
+    bio: "Me interesa el seguir desarrollando mis habilidades como desarrollador, por lo que constantemente trato de realizar proyectos pequeños y uno que otros grandes, deseo aportar gran valor a la empresa que me contrate. Las tecnologías que manejo son las siguientes:",
     habilidades: ["HTML", "CSS", "JavaScript", "Python", "Django", "Bootstrap"],
     correo: "",
     github: "",
