@@ -444,3 +444,101 @@ footer {
         scroll-behavior: auto;
     }
 }
+
+/* Galería de proyectos */
+html:has(#gallery[open]) {
+    overflow: hidden;
+}
+.gallery-button,
+#gallery button {
+    border: 0;
+    border-radius: 32px;
+    cursor: pointer;
+    color: var(--night);
+    background: var(--gold);
+    font: 600 15px Arial, sans-serif;
+    min-height: 44px;
+    padding: 0 20px;
+}
+.gallery-button:hover,
+#gallery button:hover {
+    background: var(--coral);
+}
+.gallery-button:focus-visible,
+#gallery button:focus-visible {
+    outline-color: var(--ink);
+}
+#gallery {
+    width: min(94vw, 980px);
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    background: var(--plum);
+    color: var(--ink);
+    padding: clamp(12px, 3vw, 24px);
+}
+#gallery::backdrop {
+    background: rgb(12 6 34 / 85%);
+}
+.gallery-head,
+.gallery-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+#gallery-title {
+    font-size: clamp(22px, 4vw, 36px);
+    letter-spacing: -0.04em;
+}
+#gallery button {
+    flex: 0 0 44px;
+    font-size: 24px;
+    padding: 0;
+}
+.gallery-view {
+    display: grid;
+    place-items: center;
+    margin: 16px 0;
+    border-radius: 14px;
+    background: var(--night);
+    text-align: center;
+    touch-action: pan-y pinch-zoom;
+}
+.gallery-view img {
+    width: 100%;
+    height: min(62dvh, 600px);
+    object-fit: contain;
+}
+.gallery-view .cover,
+.gallery-stack {
+    width: 100%;
+    margin: 0;
+    aspect-ratio: 1.8;
+    min-height: 220px;
+    max-height: 62dvh;
+}
+.gallery-view strong {
+    font-size: clamp(30px, 8vw, 88px);
+}
+.gallery-view .cover small {
+    position: absolute;
+    top: 16px;
+    font-size: 11px;
+}
+.gallery-stack {
+    display: grid;
+    align-content: center;
+    gap: 24px;
+    padding: 16px;
+}
+.gallery-stack .tags {
+    justify-content: center;
+}
+.gallery-stack .tags span {
+    font-size: clamp(14px, 2vw, 24px);
+    color: var(--gold);
+}
+.gallery-controls {
+    justify-content: center;
+    font-variant-numeric: tabular-nums;
+}

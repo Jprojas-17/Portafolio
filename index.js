@@ -19,6 +19,7 @@ const proyectos = [
         aporte: "En este proyecto, desarrolle los cruds de pacientes • cruds para los roles y jerarquia de usuarios • conexión con la base de datos y tablas relacionales • diseño responsive del frontend",
         tecnologias: ["JavaScript", "Bootstrap", "HTML", "CSS", "Python", "Django", "PostgreSQL"],
         imagen: "",
+        imagenes: [], // Ejemplo: ["img/inicio.jpg", "img/detalle.jpg"]
         demo: "",
         codigo: ""
     },
@@ -29,6 +30,7 @@ const proyectos = [
         aporte: "Mi aporte fue el diseño responsive del sistema • entrenamiento a un modelo pre-entrenado y validando los resultados mediante tablas para tener la menor cantidad de errores en predicciones futuras",
         tecnologias: ["HTML", "CSS", "JavaScript", "Django", "OpenCV", "Yolov11"],
         imagen: "",
+        imagenes: ["./img/gappy.jpg"], // Ejemplo: ["img/inicio.jpg", "img/detalle.jpg"]
         demo: "",
         codigo: ""
     },
@@ -60,6 +62,76 @@ link($("#contact"), "LinkedIn", perfil.linkedin)
 if (!$("#contact").children.length)
     $("#contact").textContent = "Añade tu correo o tus perfiles en index.js antes de publicar."
 
+// Galería de proyectos
+const gallery = $("#gallery")
+const view = $(".gallery-view")
+const counter = $(".gallery-controls span")
+const [closeGallery, previous, next] = gallery.querySelectorAll("button")
+let slides = []
+let current = 0
+
+function showSlide(index) {
+    current = (index + slides.length) % slides.length
+    const slide = slides[current]
+    view.replaceChildren()
+    if (typeof slide === "string") {
+        const image = add(view, "img", "")
+        image.alt = $("#gallery-title").textContent + " · Imagen " + (current + 1)
+        image.onerror = () => {
+            if (image.parentNode === view) view.textContent = "No se pudo cargar esta imagen."
+        }
+        image.src = slide
+    } else {
+        view.append(slide)
+    }
+    counter.textContent = (current + 1) + " de " + slides.length
+    previous.hidden = next.hidden = slides.length === 1
+}
+
+function openGallery(project, cover) {
+    $("#gallery-title").textContent = project.nombre.trim()
+    slides = [...new Set([project.imagen, ...(project.imagenes || [])].filter(Boolean))]
+    if (!slides.length) {
+        // Sin capturas, muestra dos láminas con datos reales del proyecto.
+        const artwork = cover.cloneNode(true)
+        artwork.removeAttribute("aria-hidden")
+        add(artwork, "small", "Portada ilustrativa")
+        const stack = document.createElement("div")
+        stack.className = "gallery-stack"
+        add(stack, "small", "Tecnologías del proyecto")
+        const tags = add(stack, "div", "", "tags")
+        project.tecnologias.forEach((name) => add(tags, "span", name))
+        slides = [artwork, stack]
+    }
+    showSlide(0)
+    gallery.showModal()
+}
+
+closeGallery.onclick = () => gallery.close()
+previous.onclick = () => showSlide(current - 1)
+next.onclick = () => showSlide(current + 1)
+gallery.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowLeft") previous.click()
+    if (event.key === "ArrowRight") next.click()
+})
+gallery.addEventListener("click", (event) => {
+    if (event.target !== gallery) return
+    const rect = gallery.getBoundingClientRect()
+    if (event.clientX < rect.left || event.clientX > rect.right ||
+        event.clientY < rect.top || event.clientY > rect.bottom) gallery.close()
+})
+let touchStart
+view.addEventListener("touchstart", (event) => {
+    touchStart = event.touches.length === 1 ? event.touches[0] : null
+}, { passive: true })
+view.addEventListener("touchend", (event) => {
+    if (!touchStart) return
+    const dx = event.changedTouches[0].clientX - touchStart.clientX
+    const dy = event.changedTouches[0].clientY - touchStart.clientY
+    if (Math.abs(dx) > Math.max(45, Math.abs(dy))) showSlide(current + (dx < 0 ? 1 : -1))
+    touchStart = null
+})
+
 $("sup").textContent = String(proyectos.length).padStart(2, "0")
 proyectos.forEach((p, i) => {
     const card = add($("#grid"), "article", "")
@@ -89,6 +161,11 @@ proyectos.forEach((p, i) => {
         add(details, "p", p.aporte)
     }
     const links = add(card, "div", "", "links")
+    const button = add(links, "button", "Ver imágenes", "gallery-button")
+    button.type = "button"
+    button.setAttribute("aria-haspopup", "dialog")
+    button.setAttribute("aria-label", "Ver imágenes de " + p.nombre.trim())
+    button.onclick = () => openGallery(p, cover)
     link(links, "Ver demo", p.demo)
     link(links, "Código", p.codigo)
 })
