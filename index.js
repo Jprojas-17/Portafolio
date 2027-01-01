@@ -1,7 +1,7 @@
 // Personaliza estos datos. Deja vacíos los enlaces que aún no tengas.
 const perfil = {
     nombre: "John Peralta Rojas",
-    intro: "Creo interfaces web rápidas, accesibles y fáciles de usar. Busco un equipo donde aportar y seguir creciendo.",
+    intro: "Actualmente soy estudiante de Ingeniería en Software, en la UNEMI. Destaco como una persona muy autodidacta y flexible para aprender. ",
     bio: "Me interesa cómo se comporta una interfaz en el día a día, desde la primera carga hasta lo que ocurre cuando algo falla. Busco trabajar junto a diseño y desarrollo para resolver esos detalles.",
     habilidades: ["HTML", "CSS", "JavaScript"],
     correo: "",
