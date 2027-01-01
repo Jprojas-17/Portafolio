@@ -10,24 +10,24 @@ const perfil = {
     cv: "" // Ejemplo de ruta local para tu CV: "cv.pdf"
 }
 // Sustituye los ejemplos y cambia este valor a false.
-const ejemplos = true
+const ejemplos = false
 const proyectos = [
     {
-        nombre: "Pulso",
-        tipo: "Panel financiero",
-        resumen: "Un panel para entender de un vistazo cómo cambian los gastos de cada mes.",
-        aporte: "Agrupé los movimientos por categoría y añadí un filtro por fechas. Al cambiar el periodo, se actualizan tanto el gráfico como el saldo.",
-        tecnologias: ["JavaScript", "CSS Grid", "HTML"],
+        nombre: "Sistema Médico",
+        tipo: "CRUD",
+        resumen: "Un sistema médico como proyecto de curso y personal, donde se realizaron multiples cruds con el proposito de llevar registro estructurado, para que el médico particular ecuatoriano lleve una historia de paciente con información consistente.",
+        aporte: "En este proyecto, desarrolle los cruds de pacientes • cruds para los roles y jerarquia de usuarios • conexión con la base de datos y tablas relacionales • diseño responsive del frontend",
+        tecnologias: ["JavaScript", "Bootstrap", "HTML", "CSS", "Python", "Django", "PostgreSQL"],
         imagen: "",
         demo: "",
         codigo: ""
     },
     {
-        nombre: "Forma",
-        tipo: "Tienda en línea",
-        resumen: "Un catálogo de mobiliario que conserva la selección al cerrar la pestaña.",
-        aporte: "Implementé el carrito con almacenamiento local y controles de cantidad que recalculan el total sin recargar la página.",
-        tecnologias: ["HTML", "CSS", "JavaScript", "LocalStorage"],
+        nombre: "Detector  ",
+        tipo: "Sistema Detector de Billetes Falso",
+        resumen: "Un sistema de detector de billetes falso mediante visión computacional e Inteligencia Artificial. Con el propósito de desarrollar una trinchera contra estafadores para los comerciantes ecuatorianos. Fue un proyecto de curso y personal.",
+        aporte: "Mi aporte fue el diseño responsive del sistema • entrenamiento a un modelo pre-entrenado y validando los resultados mediante tablas para tener la menor cantidad de errores en predicciones futuras",
+        tecnologias: ["HTML", "CSS", "JavaScript", "Django", "OpenCV", "Yolov11"],
         imagen: "",
         demo: "",
         codigo: ""
