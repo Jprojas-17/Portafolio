@@ -7,7 +7,7 @@ const perfil = {
     correo: "",
     github: "",
     linkedin: "",
-    cv: "" // Ejemplo de ruta local para tu CV: "cv.pdf"
+    cv: "./cv/CVJohnPeraltaRojas.pdf" // Ejemplo de ruta local para tu CV: "cv.pdf"
 }
 
 // Arreglo donde puedo agregar los proyectos que desee (en un futuro agregar más)
